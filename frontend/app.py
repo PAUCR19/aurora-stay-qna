@@ -4,6 +4,15 @@ import requests
 
 
 # ---------------------------------------------------------
+# Display helper
+# ---------------------------------------------------------
+
+def show_text(text):
+    """Show text as markdown, escaping $ so prices like $50 ... $150 are not read as a math formula."""
+    st.markdown(str(text).replace("$", "\\$"))
+
+
+# ---------------------------------------------------------
 # Configuration
 # ---------------------------------------------------------
 
@@ -125,18 +134,18 @@ if st.button("Submit", type="primary"):
                 if response_type == "Answer only":
 
                     st.subheader("Answer")
-                    st.write(result["answer"])
+                    show_text(result["answer"])
 
                 # -- Answer + Relevant Chunks -------------------
                 else:
 
                     st.subheader("Answer")
-                    st.write(result["answer"])
+                    show_text(result["answer"])
 
                     st.subheader("Relevant Chunks")
                     for i, chunk in enumerate(result["relevant_chunks"], start=1):
                         with st.expander(f"Chunk {i}"):
-                            st.write(chunk)
+                            show_text(chunk)
 
             else:
                 st.error(
